@@ -89,7 +89,7 @@ def calculate_background(ra, dec, filter_file, use_dateobs, gain_value,
 
         pixelarea = siaf_instance.XSciScale * u.arcsec * siaf_instance.YSciScale * u.arcsec
         photon_total = PRIMARY_MIRROR_AREA * (filt_bkgd * u.MJy / u.sr) * (1. / PLANCK) * 1.e-20 * pixelarea.to(u.sr) / (filt_wav * u.micron)
-        bval = np.trapz(photon_total, x=filt_wav)
+        bval = np.trapezoid(photon_total, x=filt_wav)
         bval = bval.value
 
     else:
